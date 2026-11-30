@@ -68,16 +68,13 @@
       >
           <div class="x-0 relative w-[2px] overflow-hidden bg-[linear-gradient(to_bottom,var(--tw-gradient-stops))] from-transparent from-0% via-neutral-200 to-transparent to-[99%] [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] dark:via-neutral-700"
           >
-            <Motion
-              as="div"
-              :style="{
-                height: heightTransform,
-                opacity: opacityTransform,
-              }"
+            <div
+              ref="progressLineRef"
+              style="height: 0; opacity: 0"
               class="absolute inset-x-0 top-0 w-[2px] rounded-full bg-gradient-to-t
               from-blue-400 dark:from-blue-200 from-10% via-blue-200 dark:via-blue-950 via-30% to-transparent"
             >
-            </Motion>
+            </div>
         </div>
       </div>
 
@@ -86,7 +83,6 @@
 </template>
 
 <script lang="ts" setup>
-import { Motion, useScroll, useTransform } from "motion-v";
 import type { HTMLAttributes } from "vue";
 import type {  ExperienceI18n } from '@@/shared/types/index'
 
@@ -108,19 +104,49 @@ const timelineContainerRef = ref<HTMLElement | null>(null);
 const timelineRef = ref<HTMLElement | null>(null);
 const computedHeight = ref(props.height || 2000);
 
+const progressLineRef = ref<HTMLElement | null>(null);
+// Line length when fully scrolled; fixed at setup, same as the previous motion-v version.
+const maxLineHeight = computedHeight.value + 200;
+let frame = 0;
+
+const clamp01 = (value: number) => Math.min(Math.max(value, 0), 1);
+
+// Scroll progress of the timeline: 0 when its top reaches 10% of the viewport,
+// 1 when its bottom reaches 50% of the viewport.
+// Writes the style directly so scrolling doesn't re-render the whole list.
+function updateProgressLine() {
+  frame = 0;
+  const timeline = timelineRef.value;
+  const line = progressLineRef.value;
+  if (!timeline || !line) return;
+
+  const { top, height } = timeline.getBoundingClientRect();
+  const viewport = window.innerHeight;
+  const distance = height - 0.4 * viewport;
+  const progress = distance > 0 ? clamp01((0.1 * viewport - top) / distance) : 1;
+
+  line.style.height = `${progress * maxLineHeight}px`;
+  line.style.opacity = `${clamp01(progress / 0.1)}`;
+}
+
+function scheduleUpdate() {
+  if (!frame) frame = requestAnimationFrame(updateProgressLine);
+}
+
 onMounted(() => {
   if (timelineRef.value) {
     computedHeight.value = props.height || timelineRef.value.scrollHeight
   }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate, { passive: true });
+  updateProgressLine();
 })
 
-const { scrollYProgress } = useScroll({
-  target: timelineRef,
-  offset: ["start 10%", "end 50%"],
-});
-
-const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
-const heightTransform = useTransform(scrollYProgress, [0, 1], [0, computedHeight.value + 200]);
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', scheduleUpdate);
+  window.removeEventListener('resize', scheduleUpdate);
+  if (frame) cancelAnimationFrame(frame);
+})
 </script>
 
 <style lang="scss" scoped>

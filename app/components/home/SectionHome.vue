@@ -12,7 +12,6 @@
                         <Image src="/images/me-xl.png"  :pt:preview-mask:class="'lw-full bg-transparent'">
                             <template #image>
                                 <NuxtImg src="/images/me-md.webp"
-                                    preload
                                     fetchpriority="high"
                                     format="webp"
                                     width="400"
