@@ -200,7 +200,10 @@ const localVisible = computed({
 const formatDate = (dateString: string) => {
 
   let localeDate = locale.value == 'es' ? 'es-MX' : 'en-US';
-  return new Date(dateString)
+  // Build the date in local time: `new Date('2026-04')` is parsed as UTC and
+  // shows the previous month in timezones behind UTC.
+  const [year = 0, month = 1] = dateString.split('-').map(Number)
+  return new Date(year, month - 1, 1)
     .toLocaleDateString(localeDate, {
       year: 'numeric',
       month: 'long'

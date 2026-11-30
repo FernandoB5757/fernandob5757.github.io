@@ -1,6 +1,14 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import Theme from './themes/default'
+import { projects } from './app/data/projects'
 declare const process: { env: Record<string, string | undefined> }
+
+// Project images aren't all discoverable by the prerender crawler (the details
+// dialog is client-only), so list every variant the UI requests.
+const projectImageRoutes = projects.flatMap(({ id, image }) => [
+  `/_ipx/f_webp${image.src}`,
+  `/_ipx/f_webp&s_${image.width}x${image.height}${image.src}`,
+  `/_ipx/f_webp/images/projects/${id}_thumb.webp`,
+])
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-14',
@@ -82,17 +90,11 @@ export default defineNuxtConfig({
         'InputText'
       ]
     },
+    importTheme: {
+      as: 'PortfolioTheme',
+      from: '~~/themes/primevue',
+    },
     options: {
-      theme: {
-        preset: Theme,
-        options: {
-          darkModeSelector: '.dark-mode',
-          cssLayer: {
-            name: 'primevue',
-            order: 'tailwind-base, primevue, tailwind-utilities'
-          }
-        }
-      },
       ripple: true,
     },
   },
@@ -157,19 +159,7 @@ export default defineNuxtConfig({
         '/_ipx/f_webp&s_64x64/images/me-sm.webp',
         '/_ipx/f_webp&s_128x128/images/me-sm.webp',
 
-        '/_ipx/f_webp/images/projects/ekar.webp',
-        '/_ipx/f_webp/images/projects/jb_refacciones.webp',
-        '/_ipx/f_webp/images/projects/mimo.webp',
-        '/_ipx/f_webp/images/projects/solarudg.webp',
-        '/_ipx/f_webp/images/projects/tubin.webp',
-        '/_ipx/f_webp/images/projects/portfolio.jpg',
-
-        '/_ipx/f_webp/images/projects/ekar_thumb.webp',
-        '/_ipx/f_webp/images/projects/jb_refacciones_thumb.webp',
-        '/_ipx/f_webp/images/projects/mimo_thumb.webp',
-        '/_ipx/f_webp/images/projects/solarudg_thumb.webp',
-        '/_ipx/f_webp/images/projects/tubin_thumb.webp',
-        '/_ipx/f_webp/images/projects/portfolio_thumb.webp',
+        ...projectImageRoutes,
 
         '/_ipx/w_800&f_webp/images/me-xl.png',
 

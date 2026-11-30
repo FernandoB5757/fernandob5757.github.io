@@ -3,6 +3,50 @@ import type { Project } from '@@/shared/types/project'
 
 export const projects: Project[] = [
   {
+    id: 'reward_points',
+    image: {
+      src: '/images/projects/reward_points.webp',
+      alt: 'landing page reward points',
+      width: 1200,
+      height: 630
+    },
+    url: 'https://rewardpoints.com.mx',
+    technologies: [
+        'laravel',
+        'php',
+        'filament',
+        'livewire',
+        'vuejs',
+        'inertia',
+        'typescript',
+        'tailwindcss',
+        'mariadb',
+        'redis',
+        'reverb',
+        'docker'
+      ],
+    highlights: [
+      'SaaS multi-tenant B2B por subdominio',
+      'Pases en Apple Wallet y Google Wallet',
+      'Suscripciones recurrentes con Mercado Pago',
+      'OAuth con Google y Apple',
+      'Configurador visual de tarjetas',
+      'Panel de mostrador con escáner QR',
+      'Login sin contraseña con OTP y magic link',
+      'Tiempo real con Laravel Reverb',
+      '+3,800 pruebas automatizadas'
+    ],
+    patterns: ['Domain-Driven Design', 'Clean Architecture', 'Ports & Adapters', 'Use Cases', 'Domain Events', 'DTO', 'Value Object', 'Repository Pattern'],
+    date: {
+      start: '2026-04',
+      isCurrent: true
+    },
+    meta: {
+      keywords: ['loyalty', 'saas', 'multi-tenant', 'laravel', 'filament', 'inertia', 'apple wallet', 'google wallet', 'mercadopago', 'oauth', 'pest']
+    }
+  },
+
+  {
     id: 'mimo',
     image: {
       src: '/images/projects/mimo.webp',
