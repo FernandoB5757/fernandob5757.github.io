@@ -7,8 +7,8 @@ export const projects: Project[] = [
     image: {
       src: '/images/projects/reward_points.webp',
       alt: 'landing page reward points',
-      width: 1200,
-      height: 630
+      width: 1904,
+      height: 1000
     },
     url: 'https://rewardpoints.com.mx',
     technologies: [
@@ -51,8 +51,8 @@ export const projects: Project[] = [
     image: {
       src: '/images/projects/mimo.webp',
       alt: 'landing page mimo',
-      width: 1200,
-      height: 630
+      width: 1922,
+      height: 932
     },
     url: 'https://www.hondamotoscomoto.mx',
     technologies: [
@@ -82,8 +82,8 @@ export const projects: Project[] = [
     image: {
       src: '/images/projects/ekar.webp',
       alt: 'landing page ekar de gas',
-      width: 1200,
-      height: 630
+      width: 1851,
+      height: 967
     },
     url: 'https://www.ekardegas.mx',
     technologies: [
@@ -112,8 +112,8 @@ export const projects: Project[] = [
     image: {
       src: '/images/projects/tubin.webp',
       alt: 'landing page tubin ecommerce',
-      width: 1200,
-      height: 630
+      width: 1852,
+      height: 967
     },
     url: 'https://www.tubin.com.mx',
     technologies: [
@@ -141,8 +141,8 @@ export const projects: Project[] = [
     image: {
       src: '/images/projects/solarudg.webp',
       alt: 'panel administrativo solar udg',
-      width: 1200,
-      height: 630
+      width: 1890,
+      height: 865
     },
     technologies: [
         'laravel',
@@ -169,8 +169,8 @@ export const projects: Project[] = [
     image: {
       src: '/images/projects/jb_refacciones.webp',
       alt: 'menu jb_refacciones',
-      width: 1200,
-      height: 630
+      width: 1923,
+      height: 1012
     },
     technologies: [
         '.NET',
@@ -192,8 +192,8 @@ export const projects: Project[] = [
     image: {
       src: '/images/projects/portfolio.jpg',
       alt: 'portfolio fernando barajas',
-      width: 1200,
-      height: 630
+      width: 1892,
+      height: 801
     },
     url: 'https://fernandobg.com',
     technologies: [

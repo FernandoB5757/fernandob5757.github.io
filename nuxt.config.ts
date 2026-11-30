@@ -6,7 +6,6 @@ declare const process: { env: Record<string, string | undefined> }
 // dialog is client-only), so list every variant the UI requests.
 const projectImageRoutes = projects.flatMap(({ id, image }) => [
   `/_ipx/f_webp${image.src}`,
-  `/_ipx/f_webp&s_${image.width}x${image.height}${image.src}`,
   `/_ipx/f_webp/images/projects/${id}_thumb.webp`,
 ])
 

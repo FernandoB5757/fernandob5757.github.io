@@ -20,6 +20,7 @@
   "technologies": "Technologies",
   "view project": "View Project",
   "Coming soon": "Coming Soon",
+  "scroll for more": "Scroll for more",
   "Send": "Send",
   "changelang": "Change Language",
   "view_my_work": "View my work",
@@ -158,6 +159,8 @@
     "submitform" : "submit form",
     "closemodal" : "close modal",
     "viewproject": "viewproject",
+    "scrolldown": "scroll down",
+    "scrolltop": "back to top",
     "gotomy": "go to my",
     "main_navigation": "Main navigation",
     "skip_to_content": "Skip to content"
