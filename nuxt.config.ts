@@ -1,5 +1,4 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import Theme from './themes/default'
 declare const process: { env: Record<string, string | undefined> }
 
 export default defineNuxtConfig({
@@ -82,17 +81,11 @@ export default defineNuxtConfig({
         'InputText'
       ]
     },
+    importTheme: {
+      as: 'PortfolioTheme',
+      from: '~~/themes/primevue',
+    },
     options: {
-      theme: {
-        preset: Theme,
-        options: {
-          darkModeSelector: '.dark-mode',
-          cssLayer: {
-            name: 'primevue',
-            order: 'tailwind-base, primevue, tailwind-utilities'
-          }
-        }
-      },
       ripple: true,
     },
   },

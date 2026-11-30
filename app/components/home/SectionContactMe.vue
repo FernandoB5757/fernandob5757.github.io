@@ -5,11 +5,11 @@
                 :class="'[mask-image:radial-gradient(650px_circle_at_center,white,transparent)]'" :squares="[30, 30]"
                 :width="55"
                 :height="55"
-                squares-class-name="bg:hover:fill-primary-100 hover:fill-primary-500" />
+                active-square-class-name="fill-primary-500" />
         </div>
 
         <div class="content-layer">
-            <div class="flex flex-col w-full max-w-lg">
+            <div class="flex flex-col w-full max-w-lg pointer-events-auto">
                 <h2 class="text-4xl md:text-5xl font-semibold font-serif text-center md:text-start my-4 capitalize">
                     {{ $t('contactme.title') }}
                 </h2>
@@ -89,6 +89,6 @@ function handleSend(e: Event) {
 }
 
 .content-layer {
-    @apply absolute z-10 inset-0 flex items-center justify-center px-5 md:justify-start md:pl-[15%] lg:pl-[25%];
+    @apply absolute z-10 inset-0 flex items-center justify-center px-5 md:justify-start md:pl-[15%] lg:pl-[25%] pointer-events-none;
 }
 </style>
